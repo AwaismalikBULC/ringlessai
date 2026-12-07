@@ -1,11 +1,39 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Menu, X, ChevronDown } from "lucide-react";
 
-const links = [
-  { label: "Features", href: "/features" },
+type NavLink = { label: string; href: string };
+
+type NavGroup = {
+  label: string;
+  items: { label: string; href: string; desc?: string }[];
+};
+
+const groups: NavGroup[] = [
+  {
+    label: "Solutions",
+    items: [
+      { label: "Autonomous AI Sales", href: "/solutions/autonomous-ai-sales", desc: "AI engages, qualifies, and closes approved deals." },
+      { label: "AI-Assisted Sales Teams", href: "/solutions/ai-assisted-sales", desc: "AI qualifies conversations and transfers to your reps." },
+      { label: "AI Receptionist & Inbound", href: "/solutions/ai-receptionist", desc: "AI handles inbound calls across your business numbers." },
+      { label: "Warm Lead Engagement", href: "/solutions/warm-lead-engagement", desc: "Follow up and re-engage interested contacts at scale." },
+    ],
+  },
+  {
+    label: "Platform",
+    items: [
+      { label: "Capabilities Overview", href: "/platform/capabilities", desc: "What Xovra does across outbound and inbound." },
+      { label: "Sales Intelligence", href: "/platform/sales-intelligence", desc: "Visibility, control, and campaign management." },
+      { label: "Mobile Sales Assistant", href: "/platform/mobile-sales-assistant", desc: "Your sales desk, in a mobile app." },
+      { label: "AI Optimization", href: "/platform/ai-optimization", desc: "A system that improves with every conversation." },
+    ],
+  },
+];
+
+const singleLinks: NavLink[] = [
+  { label: "How It Works", href: "/how-it-works" },
   { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
 ];
@@ -35,10 +63,11 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [onDark, setOnDark] = useState(true);
   const [open, setOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    // The bar adapts to whichever section sits under it: sections tagged
-    // data-nav-theme="dark" get a dark bar, everything else a white one.
     const probe = 40;
     let frame = 0;
     const update = () => {
@@ -67,7 +96,10 @@ export default function Navbar() {
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        setOpenGroup(null);
+      }
     };
     window.addEventListener("keydown", onKey);
     const onResize = () => {
@@ -81,13 +113,21 @@ export default function Navbar() {
     };
   }, [open]);
 
-  // dark text only on the white bar (scrolled over a light section)
   const dark = scrolled && !onDark;
   const barClass = !scrolled
     ? "bg-transparent"
     : onDark
       ? "bg-night/75 shadow-[0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl"
       : "bg-white/90 shadow-[0_1px_0_rgba(0,0,0,0.07)] backdrop-blur-xl";
+
+  const openWith = (label: string) => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setOpenGroup(label);
+  };
+  const scheduleClose = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setOpenGroup(null), 140);
+  };
 
   return (
     <>
@@ -101,8 +141,48 @@ export default function Navbar() {
         >
           <Logo dark={dark} gid="xg" />
 
-          <nav className="hidden items-center gap-12 lg:flex">
-            {links.map((l) => (
+          <nav className="hidden items-center gap-10 lg:flex">
+            {groups.map((g) => (
+              <div
+                key={g.label}
+                className="relative"
+                onMouseEnter={() => openWith(g.label)}
+                onMouseLeave={scheduleClose}
+              >
+                <button
+                  type="button"
+                  aria-haspopup="menu"
+                  aria-expanded={openGroup === g.label}
+                  onClick={() => setOpenGroup((v) => (v === g.label ? null : g.label))}
+                  className={`inline-flex items-center gap-1 text-[15px] transition-colors duration-300 ${
+                    dark ? "text-ink hover:text-brand" : "text-white/90 hover:text-white"
+                  }`}
+                >
+                  {g.label}
+                  <ChevronDown size={14} strokeWidth={2} className={`transition-transform ${openGroup === g.label ? "rotate-180" : ""}`} />
+                </button>
+                {openGroup === g.label && (
+                  <div
+                    role="menu"
+                    className="absolute left-1/2 top-full z-40 mt-3 w-[380px] -translate-x-1/2 rounded-2xl border border-line bg-white p-3 shadow-[0_24px_80px_rgba(15,10,35,0.18)]"
+                    onMouseEnter={() => openWith(g.label)}
+                    onMouseLeave={scheduleClose}
+                  >
+                    {g.items.map((it) => (
+                      <a
+                        key={it.href}
+                        href={it.href}
+                        className="group block rounded-xl px-3 py-2.5 transition-colors hover:bg-surface"
+                      >
+                        <div className="text-[14.5px] font-semibold text-ink group-hover:text-brand">{it.label}</div>
+                        {it.desc && <div className="mt-0.5 text-[12.5px] leading-snug text-body">{it.desc}</div>}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+            {singleLinks.map((l) => (
               <a
                 key={l.label}
                 href={l.href}
@@ -152,7 +232,7 @@ export default function Navbar() {
 
       <div
         aria-hidden={!open}
-        className={`fixed inset-0 z-[60] bg-white transition-opacity duration-300 lg:hidden ${
+        className={`fixed inset-0 z-[60] overflow-y-auto bg-white transition-opacity duration-300 lg:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
@@ -168,18 +248,56 @@ export default function Navbar() {
           </button>
         </div>
 
-        <nav className="flex h-[calc(100%-84px)] flex-col items-center justify-center gap-5 pb-10">
-          {[...links, { label: "Contact Us", href: "/contact" }].map((l, i) => (
+        <nav className="flex flex-col items-stretch gap-2 px-6 pb-16 pt-4 md:px-14">
+          {groups.map((g, gi) => (
+            <div
+              key={g.label}
+              style={{
+                opacity: open ? 1 : 0,
+                transform: open ? "none" : "translateY(18px)",
+                transition: "opacity 500ms, transform 500ms",
+                transitionDelay: open ? `${120 + gi * 60}ms` : "0ms",
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => setOpenMobileGroup((v) => (v === g.label ? null : g.label))}
+                aria-expanded={openMobileGroup === g.label}
+                className="flex w-full items-center justify-between py-3 text-left text-2xl font-semibold tracking-tight text-ink"
+              >
+                {g.label}
+                <ChevronDown size={22} strokeWidth={2} className={`transition-transform ${openMobileGroup === g.label ? "rotate-180" : ""}`} />
+              </button>
+              {openMobileGroup === g.label && (
+                <ul className="mb-2 flex flex-col gap-1 border-l border-line pl-4">
+                  {g.items.map((it) => (
+                    <li key={it.href}>
+                      <a
+                        href={it.href}
+                        tabIndex={open ? 0 : -1}
+                        onClick={() => setOpen(false)}
+                        className="block py-2 text-[17px] text-body hover:text-brand"
+                      >
+                        {it.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+          {[...singleLinks, { label: "Contact Us", href: "/contact" }].map((l, i) => (
             <a
               key={l.label}
               href={l.href}
               tabIndex={open ? 0 : -1}
               onClick={() => setOpen(false)}
-              className="text-[clamp(2.3rem,9vw,3.4rem)] font-semibold leading-[1.1] tracking-[-0.05em] text-ink transition-[opacity,transform,color] duration-500 hover:text-brand"
+              className="py-3 text-2xl font-semibold tracking-tight text-ink hover:text-brand"
               style={{
                 opacity: open ? 1 : 0,
                 transform: open ? "none" : "translateY(18px)",
-                transitionDelay: open ? `${120 + i * 60}ms` : "0ms",
+                transition: "opacity 500ms, transform 500ms",
+                transitionDelay: open ? `${280 + i * 60}ms` : "0ms",
               }}
             >
               {l.label}
@@ -189,11 +307,12 @@ export default function Navbar() {
             href="https://dialer.xovra.ai/"
             tabIndex={open ? 0 : -1}
             onClick={() => setOpen(false)}
-            className="cta-primary mt-4 py-3 pl-7 pr-3 text-base transition-[opacity,transform] duration-500"
+            className="cta-primary mt-6 self-start py-3 pl-7 pr-3 text-base"
             style={{
               opacity: open ? 1 : 0,
               transform: open ? "none" : "translateY(18px)",
-              transitionDelay: open ? "420ms" : "0ms",
+              transition: "opacity 500ms, transform 500ms",
+              transitionDelay: open ? "560ms" : "0ms",
             }}
           >
             <span>Login</span>

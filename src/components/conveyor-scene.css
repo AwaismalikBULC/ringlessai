@@ -134,12 +134,21 @@
   background:linear-gradient(180deg,color-mix(in srgb,var(--check) 50%,#fff) 0,var(--check) 40%,color-mix(in srgb,var(--check) 72%,#4a1080) 100%);
   box-shadow:0 0 .7em color-mix(in srgb,var(--check) 80%,transparent),0 .12em .1em rgba(60,10,80,.5)}
 .f.fr s{height:.75em}
-.f.fr .k1{left:3.52em;top:3.27em;width:3.19em;transform:rotate(42.5deg)}
-.f.fr .k2{left:5.32em;top:4.92em;width:6.02em;transform:rotate(-43deg)}
+/* Hide original V-shape check bars; render "$$" on the front screen instead. */
+.f.fr .k1,.f.fr .k2{display:none}
+.f.fr .scr::after{content:"$$";position:absolute;inset:.2em 0 0;display:flex;align-items:center;justify-content:center;font:800 5.2em/1 "Inter",system-ui,-apple-system,sans-serif;letter-spacing:-.08em;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--check) 50%,#fff) 0,var(--check) 55%,color-mix(in srgb,var(--check) 72%,#4a1080) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 .5em color-mix(in srgb,var(--check) 70%,transparent)) drop-shadow(0 .12em .1em rgba(60,10,80,.5))}
 .f.rt .p{left:.5em;right:.5em;top:.9em;bottom:3.3em;border-radius:.4em;background:color-mix(in srgb,var(--screen) 80%,#000)}
 .p{animation:cv_side var(--loop) linear infinite}
 .f.rt .p::before{content:"";position:absolute;left:0;right:0;top:calc(100% + .35em);height:2.5em;background:repeating-linear-gradient(96deg,rgba(255,255,255,.34) 0 .16em,rgba(60,30,100,.3) .16em .46em)}
-.f.rt .p::after{content:"";position:absolute;left:41%;width:18%;top:26%;bottom:20%;border-radius:.3em;background:linear-gradient(180deg,color-mix(in srgb,var(--check) 50%,#fff),var(--check))}
+/* Replace the side-face vertical glow bar with a smaller "$$". */
+.f.rt .p::after{content:"$$";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 3.8em/1 "Inter",system-ui,-apple-system,sans-serif;letter-spacing:-.08em;background:none;border-radius:0;
+  color:transparent;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--check) 50%,#fff),var(--check));
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 0 .35em color-mix(in srgb,var(--check) 70%,transparent))}
 .l{border-radius:.7em;border:.1em solid rgba(255,255,255,.3);background:linear-gradient(180deg,color-mix(in srgb,var(--glass) 52%,transparent),color-mix(in srgb,var(--glass-deep) 46%,transparent));animation:cv_lid var(--loop) linear infinite}
 .l.lfr,.l.lbk{left:-7.35em;top:-13.3em;width:14.7em;height:2.8em}
 .l.lfr{transform:translateZ(2.3em);border-radius:1.3em 1.3em .8em .8em;

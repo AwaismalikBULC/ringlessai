@@ -1,0 +1,29 @@
+# Xovra AI
+
+> Xovra is an AI sales platform that turns conversations into revenue — spanning autonomous AI sales, AI-assisted sales teams, AI receptionist and inbound sales, and sales intelligence and management.
+
+Xovra combines personalized AI conversations, qualification against your sales rubric, autonomous closing with invoicing and payment initiation, live transfer to sales reps, inbound AI answering, a mobile sales assistant, and sales intelligence dashboards into one connected platform.
+
+## Core
+
+- [Homepage](https://xovra.ai/): Platform overview and positioning
+- [How It Works](https://xovra.ai/how-it-works): The Xovra sales process end to end
+- [Pricing](https://xovra.ai/pricing): Quote-based configurations across four packages
+- [Demo](https://xovra.ai/demo): Hear Xovra in action across solutions
+- [Contact](https://xovra.ai/contact): Request pricing and demo scheduling
+- [About](https://xovra.ai/about): Company and approach
+- [Features](https://xovra.ai/features): Capability overview
+
+## Solutions
+
+- [Autonomous AI Sales](https://xovra.ai/solutions/autonomous-ai-sales): AI engages, qualifies, and closes approved sales — including invoicing and payment initiation
+- [AI-Assisted Sales Teams](https://xovra.ai/solutions/ai-assisted-sales): AI qualifies leads and delivers live transfers with conversation context to human reps
+- [AI Receptionist & Inbound Sales](https://xovra.ai/solutions/ai-receptionist): AI answers inbound calls across business numbers, qualifies, and captures inquiries
+- [Warm Lead Engagement](https://xovra.ai/solutions/warm-lead-engagement): Automated re-engagement and follow-up for contacts who already know you
+
+## Platform
+
+- [Capabilities Overview](https://xovra.ai/platform/capabilities): What Xovra does across outbound, inbound, and connected workflows
+- [Sales Intelligence & Management](https://xovra.ai/platform/sales-intelligence): Campaign visibility, transcripts, multi-tenant orgs, role-based access
+- [Mobile Sales Assistant](https://xovra.ai/platform/mobile-sales-assistant): Mobile app for sales reps on the go
+- [AI Optimization](https://xovra.ai/platform/ai-optimization): A system that improves with every conversation
